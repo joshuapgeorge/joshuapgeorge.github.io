@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joshua Perumpampallil — building at the intersection of quantitative finance and biomedical engineering.">
+<title>Joshua Perumpampallil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="brand">Joshua Perumpampallil</a>
+    <nav class="nav">
+      <a href="#finance">Finance</a>
+      <a href="#biomedical">Biomedical</a>
+      <a href="/about">About</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Joshua Perumpampallil</h1>
+    <p>Building at the intersection of quantitative finance and biomedical engineering. UCL undergraduate, UK-based.</p>
+  </section>
+
+  <section class="domain-grid">
+
+    <div class="domain-column" id="finance">
+      <p class="eyebrow">Quantitative finance</p>
+
+      <article class="project-card">
+        <div class="project-card__preview">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="18" x2="480" y2="18" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="38" x2="480" y2="38" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="58" x2="480" y2="58" stroke="#e5e5e5" stroke-width="0.8"/>
+            <path d="M0,62 Q120,58 240,55 T480,52" stroke="#a3a3a3" stroke-width="1.2" fill="none" opacity="0.5" stroke-dasharray="4,4"/>
+            <path d="M0,58 L40,55 L80,52 L120,50 L160,48 L200,42 L240,40 L280,35 L320,28 L360,30 L400,22 L440,18 L480,12" stroke="#4F46E5" stroke-width="2.2" fill="none"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">Q-capital</h2>
+            <span class="project-card__status project-card__status--live">● live</span>
+          </div>
+          <p class="project-card__desc">Multi-strategy fund running real capital through Interactive Brokers.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">IBKR · Python</span>
+            <a class="project-card__link" href="/finance/q-capital">Read →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__preview">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="18" x2="480" y2="18" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="38" x2="480" y2="38" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="58" x2="480" y2="58" stroke="#e5e5e5" stroke-width="0.8"/>
+            <path d="M0,50 L60,48 L120,42 L180,36 L240,30 L300,24 L360,20 L420,16 L480,12" stroke="#a3a3a3" stroke-width="1.2" fill="none" opacity="0.6"/>
+            <path d="M0,55 L30,48 L60,52 L90,42 L120,38 L150,45 L180,38 L210,42 L240,28 L270,35 L300,25 L330,32 L360,18 L390,25 L420,15 L450,20 L480,10" stroke="#4F46E5" stroke-width="1.8" fill="none"/>
+            <circle cx="90" cy="42" r="3.5" fill="#16A34A"/>
+            <circle cx="240" cy="28" r="3.5" fill="#16A34A"/>
+            <circle cx="360" cy="18" r="3.5" fill="#16A34A"/>
+            <circle cx="450" cy="20" r="3.5" fill="#16A34A"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">UCITS Momentum Bot</h2>
+            <span class="project-card__status project-card__status--live">● live</span>
+          </div>
+          <p class="project-card__desc">Live Python-based systematic momentum strategy on UCITS ETFs.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">Python · IBKR API</span>
+            <a class="project-card__link" href="/finance/momentum-bot">Read →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__preview">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="40" y1="62" x2="460" y2="62" stroke="#a3a3a3" stroke-width="0.8"/>
+            <line x1="40" y1="8" x2="40" y2="62" stroke="#a3a3a3" stroke-width="0.8"/>
+            <line x1="40" y1="44" x2="460" y2="44" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="240" y1="14" x2="240" y2="62" stroke="#e5e5e5" stroke-width="0.8" stroke-dasharray="3,3"/>
+            <path d="M40,52 L240,52 L460,12" stroke="#4F46E5" stroke-width="2.5" fill="none"/>
+            <path d="M40,12 L240,52 L460,52" stroke="#a3a3a3" stroke-width="1.8" fill="none" opacity="0.5" stroke-dasharray="4,3"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">DCF &amp; Options Pricer</h2>
+            <span class="project-card__status">toolkit</span>
+          </div>
+          <p class="project-card__desc">Discounted cash flow modelling and Black-Scholes options pricing.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">Python · numpy</span>
+            <a class="project-card__link" href="/finance/pricer">Read →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="domain-column" id="biomedical">
+      <p class="eyebrow">Biomedical engineering</p>
+
+      <article class="project-card">
+        <div class="project-card__preview">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="18" x2="480" y2="18" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="38" x2="480" y2="38" stroke="#e5e5e5" stroke-width="0.8"/>
+            <line x1="0" y1="58" x2="480" y2="58" stroke="#e5e5e5" stroke-width="0.8"/>
+            <path d="M0,42 Q60,32 120,38 T240,32 T360,28 T480,36" stroke="#a3a3a3" stroke-width="1.2" fill="none" opacity="0.5"/>
+            <path d="M0,40 L20,30 L35,45 L55,20 L75,38 L100,15 L130,42 L160,25 L195,48 L225,22 L260,38 L295,18 L330,45 L365,28 L400,32 L440,20 L480,35" stroke="#4F46E5" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">HRV Volatility Predictor</h2>
+            <span class="project-card__status">2026</span>
+          </div>
+          <p class="project-card__desc">PPG hardware feeding GARCH and hidden Markov regime detection.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">Python · GARCH · HMM</span>
+            <a class="project-card__link" href="/bme/hrv">View →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__preview project-card__preview--dark">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="58" x2="480" y2="58" stroke="#1f1f1f" stroke-width="0.8"/>
+            <line x1="0" y1="66" x2="480" y2="66" stroke="#1f1f1f" stroke-width="0.8"/>
+            <line x1="80" y1="64" x2="80" y2="70" stroke="#1f1f1f" stroke-width="0.8"/>
+            <line x1="240" y1="64" x2="240" y2="70" stroke="#1f1f1f" stroke-width="0.8"/>
+            <line x1="400" y1="64" x2="400" y2="70" stroke="#1f1f1f" stroke-width="0.8"/>
+            <circle cx="240" cy="30" r="22" fill="#4F46E5" opacity="0.9"/>
+            <circle cx="232" cy="22" r="8" fill="#6366f1" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">Spatial Interface</h2>
+            <span class="project-card__status">2026</span>
+          </div>
+          <p class="project-card__desc">Discrete sEMG analog with IMU fusion driving real-time 3D manipulation.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">AD620 · Three.js</span>
+            <a class="project-card__link" href="/bme/spatial-interface">View →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__preview">
+          <svg viewBox="0 0 480 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="24" width="480" height="22" fill="#10b981" opacity="0.1"/>
+            <line x1="0" y1="24" x2="480" y2="24" stroke="#a3a3a3" stroke-width="0.6" stroke-dasharray="4,4"/>
+            <line x1="0" y1="46" x2="480" y2="46" stroke="#a3a3a3" stroke-width="0.6" stroke-dasharray="4,4"/>
+            <path d="M0,38 Q24,20 60,12 Q96,8 120,30 Q156,50 180,52 Q216,45 252,32 Q288,22 324,20 Q360,22 396,38 Q432,50 480,42" stroke="#4F46E5" stroke-width="2.2" fill="none"/>
+            <circle cx="180" cy="52" r="4" fill="#DC2626"/>
+          </svg>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__head">
+            <h2 class="project-card__title">CGM Algorithm Suite</h2>
+            <span class="project-card__status">2026</span>
+          </div>
+          <p class="project-card__desc">Drift correction, hypoglycaemia prediction, meal-event detection.</p>
+          <div class="project-card__foot">
+            <span class="project-card__tech">XGBoost · HMM</span>
+            <a class="project-card__link" href="/bme/cgm">View →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    <a href="https://github.com/">GitHub</a> ·
+    <a href="https://www.linkedin.com/">LinkedIn</a> ·
+    <a href="mailto:">Email</a>
+  </p>
+</footer>
+
+</body>
+</html>

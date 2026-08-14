@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HRV Stress Volatility Predictor — PPG hardware feeding GARCH conditional variance and hidden Markov regime detection.">
+<title>HRV Stress Volatility Predictor — Joshua Perumpampallil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/" class="brand">Joshua Perumpampallil</a>
+    <nav class="nav">
+      <a href="/#finance">Finance</a>
+      <a href="/#biomedical" class="is-current">Biomedical</a>
+      <a href="/about">About</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container-narrow">
+
+  <section class="project-hero">
+    <a href="/" class="back-link">← All projects</a>
+    <p class="eyebrow">Biomedical engineering</p>
+    <h1>HRV Stress Volatility Predictor</h1>
+    <p class="project-hero__lede">A wearable PPG acquisition device paired with a multi-layer analytics pipeline that treats heart-rate variability as a financial-style return process — GARCH conditional variance, hidden Markov regime detection, and a live dashboard.</p>
+    <div class="project-meta">
+      <span class="project-meta__info">Summer 2026 · 5 weeks · £21 build</span>
+      <a class="project-meta__link" href="https://hrv.joshjp.dev" target="_blank" rel="noopener">Live dashboard →</a>
+      <a class="project-meta__link" href="https://github.com/" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+  </section>
+
+  <div class="project-preview">
+    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="0" y1="30" x2="480" y2="30" stroke="#e5e5e5" stroke-width="0.8"/>
+      <line x1="0" y1="70" x2="480" y2="70" stroke="#e5e5e5" stroke-width="0.8"/>
+      <line x1="0" y1="110" x2="480" y2="110" stroke="#e5e5e5" stroke-width="0.8"/>
+      <path d="M0,90 Q60,70 120,80 T240,68 T360,58 T480,72" stroke="#a3a3a3" stroke-width="1.2" fill="none" opacity="0.55"/>
+      <path d="M0,85 L20,65 L35,95 L55,40 L75,80 L100,30 L130,90 L160,55 L195,100 L225,45 L260,80 L295,35 L330,95 L365,60 L400,70 L440,45 L480,75" stroke="#4F46E5" stroke-width="1.6" fill="none"/>
+    </svg>
+  </div>
+
+  <section class="project-section">
+    <h2>Overview</h2>
+    <p>The hardware is a MAX30102 PPG sensor on an ESP32, streaming raw 100 Hz samples to a Python analytics pipeline. The optical AC component is bandpassed 0.5 to 4 Hz to isolate the cardiac waveform; peak detection refined against the second derivative recovers each heartbeat, producing the inter-beat-interval time series that drives all downstream analysis.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Architecture</h2>
+    <p>Three analytic layers stacked on the inter-beat-interval series:</p>
+    <ul>
+      <li><strong>Classical HRV metrics</strong> — SDNN, RMSSD, pNN50 in the time domain; LF/HF ratio via Welch periodogram in the frequency domain. Computed under the European Society of Cardiology Task Force guidelines for HRV.</li>
+      <li><strong>Volatility and regime detection</strong> — GARCH(1,1) on the differenced IBI returns to capture conditional variance dynamics; a two-state hidden Markov model fitted via Baum-Welch on that conditional-variance series to formalise the discrete transitions between calm and aroused autonomic states.</li>
+      <li><strong>Supervised classifier</strong> — a random forest trained on the joint feature set against self-collected rest-vs-stressor sessions (Stroop task, mental arithmetic, cold-pressor exposure).</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Why it matters</h2>
+    <p>Most consumer wearables report HRV as a static daily score, missing the dynamics that actually carry the signal. The volatility-and-regime framing is structurally a better treatment because what matters clinically is not a snapshot but the persistence, clustering, and regime structure of HRV over time. The mathematical machinery transfers cleanly from financial returns analysis to autonomic state inference; in effect, the system is a real-time conditional-variance model with discrete-state inference operating on a physiological return series.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Validation</h2>
+    <p>Inter-beat-interval extraction is validated against PhysioNet's MIMIC-III matched waveform database, where simultaneous PPG and ECG let ECG-derived R-peak times provide ground truth. Systematic offset, jitter, and Bland-Altman analysis are reported on the live dashboard. Real clinical reference, not just self-collected sessions.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    <a href="/">All projects</a> ·
+    <a href="https://github.com/">GitHub</a> ·
+    <a href="https://www.linkedin.com/">LinkedIn</a>
+  </p>
+</footer>
+
+</body>
+</html>
