@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Page not found | Joshua Perumpampallil.">
+<title>404 | Joshua Perumpampallil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>try{if(localStorage.getItem('jgp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode">☾</button>
+<a class="brand" href="/index.html" style="font-size:20px">JGP</a>
+
+<main class="card-page">
+  <div class="card" style="text-align:center">
+    <h1 class="card__name emboss" style="font-size:clamp(3.4rem,10vw,6rem)">404</h1>
+    <p class="card__role emboss">This page could not be found</p>
+    <p class="card__contact"><a href="/index.html"><strong><u style="font-size:20px">Return home</u></strong></a></p>
+    <p class="card__footer" style="margin-top:6vh">
+      <a href="/projects.html">Projects</a>
+      <span class="sep">|</span>
+      <a href="mailto:joshua.p.george23@gmail.com">Email</a>
+    </p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-toggle');
+  function sync(){ var d=root.getAttribute('data-theme')==='dark'; if(btn) btn.textContent=d?'\u2600':'\u263E'; }
+  sync();
+  if(btn) btn.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d){ root.removeAttribute('data-theme'); try{localStorage.setItem('jgp-theme','light');}catch(e){} }
+    else { root.setAttribute('data-theme','dark'); try{localStorage.setItem('jgp-theme','dark');}catch(e){} }
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

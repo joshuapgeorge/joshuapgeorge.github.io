@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HRV Stress Volatility Predictor | Joshua Perumpampallil">
+<meta property="og:description" content="Applying GARCH, EWMA and hidden Markov volatility models to heartbeat intervals: a single-subject feasibility study on stress detection.">
+<meta property="og:image" content="og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Applying GARCH, EWMA and hidden Markov volatility models to heartbeat intervals: a single-subject feasibility study on stress detection.">
+<title>HRV Stress Volatility Predictor | Joshua Perumpampallil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('jgp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode">☾</button>
+<a class="brand" href="index.html" style="font-size:20px">JGP</a>
+
+<main class="container-narrow">
+  <section class="project-hero">
+    <a href="projects.html" class="back-link">&larr; All projects</a>
+    <p class="eyebrow">Biomedical engineering</p>
+    <h1>HRV Stress Volatility Predictor</h1>
+    <p class="project-hero__lede">Heart rate variability metrics measure how large the beat-to-beat variation is, not how it is organised in time. This project applies volatility models from quantitative finance to the interbeat interval series, running the usual econophysics borrowing backwards: finance into physiology, rather than physics into finance.</p>
+    <div class="project-meta">
+      <span>June&ndash;July 2026 &middot; 4 weeks &middot; Single-subject feasibility study</span>
+      <a class="project-meta__link" href="docs/hrv-writeup.pdf" target="_blank" rel="noopener">Full write-up &rarr;</a>
+      <a class="project-meta__link" href="docs/hrv-onepager.pdf" target="_blank" rel="noopener">One-pager (PDF) &rarr;</a>
+      <a class="project-meta__link" href="https://github.com/joshuapgeorge/HRV-stress-volatility" target="_blank" rel="noopener">GitHub &rarr;</a>
+      <a class="project-meta__link" href="https://github.com/joshuapgeorge/HRV-stress-volatility/tree/main/data" target="_blank" rel="noopener">Data &rarr;</a>
+    </div>
+  </section>
+
+  <figure class="project-hero-media">
+    <div class="project-hero-media__frame">
+      <video src="media/hero_loop.mp4" poster="media/hero_poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Live photoplethysmography trace with detected beats, MAX30102 sensor held in hand beside the laptop."></video>
+    </div>
+    <figcaption>Live acquisition at 100 Hz. Detected beats marked as they arrive, zero dropped over 12,600 samples.</figcaption>
+  </figure>
+
+  <section class="project-section">
+    <h2>Overview</h2>
+    <p>A MAX30102 reflective photoplethysmography sensor sits on a fingertip and reports to an ESP32-S3 over I&sup2;C at a nominal 100 Hz, measured at 99.79 Hz against an external reference. The MicroPython firmware does nothing but drain the sensor FIFO, so beat timing is governed by the sensor's own oscillator rather than by interpreter loop timing, which on this platform jitters under garbage collection.</p>
+    <figure class="project-figure">
+      <img src="figures/fig0_signal_chain.png" alt="Signal chain from MAX30102 PPG sensor to ESP32-S3, bandpass filter, peak detection, parabolic fit and interval series.">
+      <figcaption><strong>Fig. 1:</strong> The acquisition chain end to end. Beat timing is set by the sensor's own oscillator, and every stage after it is chosen to avoid displacing a peak: zero-phase filtering, a refractory guard against the dicrotic notch, and a parabolic fit that recovers timing between the 10 ms grid points.</figcaption>
+    </figure>
+
+    <p>The raw optical signal passes through a low-order Butterworth bandpass from 0.5 to 5 Hz, applied forwards and backwards so the filter contributes no phase shift and no peak displacement. Peaks are detected with a 0.4 s refractory guard, which rejects the dicrotic notch, and an amplitude-dependent prominence threshold. Each detected peak is then refined by fitting a parabola through it and its two neighbours, placing the true maximum between samples: without this step every interval would be quantised to a multiple of 10 ms, a rounding error of about 2.9 ms standard deviation against a resting RMSSD near 25 ms. What comes out is an interbeat interval series in milliseconds, cleaned of ectopic beats by local-median flagging and individual interpolation, and from that a series of log-returns.</p>
+    <figure class="project-figure">
+      <img src="figures/fig1_peak_refinement.png" alt="Two panels: zero-phase bandpass filtering of the raw PPG signal, and parabolic sub-sample peak refinement between 100 Hz grid points.">
+      <figcaption><strong>Fig. 2:</strong> Beat extraction. (A) Forward&ndash;backward Butterworth filtering isolates the cardiac waveform with zero net phase, so no peak is displaced. (B) A parabola fitted through each detected peak and its neighbours recovers the true maximum between samples; without it every interval is quantised to the 10 ms grid, a 2.9 ms error against a resting RMSSD near 25 ms.</figcaption>
+    </figure>
+  </section>
+
+  <section class="project-section">
+    <h2>Architecture</h2>
+    <ul>
+      <li><strong>Acquisition and beat extraction.</strong> Custom MicroPython driver for the MAX30102, zero-phase Butterworth bandpass, refractory-guarded peak detection, parabolic sub-sample refinement. Output is an interbeat interval series with timing limited by sensor noise rather than by the sampling grid.</li>
+      <li><strong>Classical HRV baseline.</strong> SDNN, RMSSD and pNN50 in the time domain plus the LF/HF ratio in the frequency domain, computed on the normal-to-normal series per the 1996 ESC/NASPE Task Force recommendations. Included as a deliberately strong comparator rather than a token baseline.</li>
+      <li><strong>Return transform.</strong> Interbeat intervals are converted to log-returns, which removes the drift as heart rate rises and falls and yields a dimensionless series comparable across heart rates. The squared log-return is the instantaneous variance, and it is the same squared fractional beat-to-beat difference that RMSSD averages.</li>
+      <li><strong>Model gating.</strong> Engle's ARCH-LM test decides whether conditional heteroskedasticity is present before any volatility model is fitted or reported. Where the gate fails to reject, GARCH persistence is not identifiable and is masked rather than passed downstream.</li>
+      <li><strong>Volatility and regime modelling.</strong> An exponentially weighted moving average in the RiskMetrics formulation, a GARCH(1,1) process fitted by Gaussian quasi-maximum-likelihood, and a two-state hidden Markov model fitted by Baum-Welch with a hand-written forward-backward recursion following Rabiner, its states read as volatility regimes following Hamilton and Susmel. Four features are extracted: the ARCH-LM statistic, volatility-of-volatility from the EWMA, GARCH persistence, and the HMM volatility ratio.</li>
+      <li><strong>Surrogate testing.</strong> Each recording is compared against an ensemble of 1,000 IAAFT surrogates, which reproduce its linear autocorrelation and power spectrum exactly, including the respiratory rhythm, while destroying nonlinear structure. Only structure exceeding the surrogate band counts.</li>
+      <li><strong>Supervised classification.</strong> L2-penalised logistic regression with penalty strength tuned in an inner leave-one-session-out loop, out-of-fold probabilities pooled into a single AUC, and all imputation and scaling fitted inside training folds. Significance by exact permutation null over all 64 possible session relabellings.</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Why it matters</h2>
+    <p>RMSSD collapses every beat-to-beat deviation in a window into one root-mean-square value, and that value is blind to order: variability arriving in sharp bursts and variability spread evenly across the window are different autonomic states with the same number. Frequency-domain metrics say something about the spectrum but assume stationarity across the window and report averaged power, so they are equally silent on how variance moves within it.</p>
+    <p>Volatility models address exactly that gap, and the reason the transfer works is that conditional heteroskedasticity is a property of a process rather than a property of a market. The order-book narrative explains why market volatility happens to cluster; it has nothing to do with the equations, which describe only a variance correlated with its own past. Biology then supplies its own generator: the homeostatic feedback holding heart rate near a set point is what makes the interval series mean-revert rather than wander, and feedback of that kind is a credible source of clustered variability. What crosses from econometrics is a vocabulary for variance dynamics that HRV lacks. GARCH separates the size of a shock to variance from its decay rate, and their sum gives the persistence of a variability spike, which has no counterpart in the classical metric set.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Validation</h2>
+    <p>Ground truth was a Polar H10 chest strap, which derives R-R intervals from the ECG on board and streams them over BLE, recorded simultaneously with the optical signal. There is no public dataset here: all recordings are self-collected from a single subject, which is the study's principal limitation and the reason it is framed as feasibility rather than efficacy.</p>
+    <p>The two devices run on independent clocks, so alignment was done in two stages, a cross-correlation to recover the start offset and a linear regression to correct rate drift, the latter revealing the 99.79 Hz true sample rate. Only consecutively matching beat pairs were retained, so no dropped beat could manufacture a spurious interval, and agreement was assessed by Bland-Altman: bias &minus;0.04 ms, 95% limits of agreement &plusmn;7.4 ms, interval correlation r = 0.99 over 216 matched beats.</p>
+    <p>Two limitations are characterised rather than hidden. Finger PPG inflates short-term variability relative to ECG, a documented pulse rate variability effect, measured here at roughly 7% (RMSSD 25.1 ms by PPG against 23.5 ms by Polar). And the MAX30102's beat dropout rate is high enough to disqualify it from the volatility analysis outright.</p>
+    <figure class="project-figure">
+      <img src="figures/fig2_bland_altman.png" alt="Bland-Altman plot of PPG minus ECG intervals with limits of agreement, and a scatter of MAX30102 intervals against Polar H10 R-R intervals.">
+      <figcaption><strong>Fig. 3:</strong> Agreement against the Polar H10 after clock-drift correction. Bias &minus;0.04 ms, 95% limits of agreement [&minus;7.4, +7.3] ms over 216 matched beats, r = 0.991. The RMSSD gap (25.1 ms by PPG against 23.5 ms by ECG) is the documented pulse rate variability inflation, roughly 7%.</figcaption>
+    </figure>
+  </section>
+
+  <section class="project-section">
+    <h2>Results</h2>
+    <ul>
+      <li><strong>Surrogate test, reference arm.</strong> Nonlinear volatility structure beyond the spectrum-matched null in 9 of 12 stress recordings and 0 of 6 rest recordings (Fisher's exact, one-sided p = 0.005). The clean rest column is the load-bearing part: respiratory sinus arrhythmia produces ARCH signal at rest, and none of it survived its own surrogate band.</li>
+      <li><strong>Classifier gain, not significant.</strong> Volatility features raised pooled AUC from 0.778 to 0.889 over the classical HRV baseline and from 0.833 to 0.944 over a respiration baseline, an identical +0.111 in both contrasts. Neither reached significance (exact permutation p = 0.292 and 0.354), so this is underpowered rather than null: at six sessions the permutation null has 64 relabellings and a floor of 1/64.</li>
+      <li><strong>Agreement against ECG.</strong> Bias &minus;0.04 ms, 95% limits of agreement &plusmn;7.4 ms, r = 0.99 over 216 matched beats, after clock-drift correction.</li>
+      <li><strong>Device finding.</strong> The MAX30102 dropped roughly 46% of beats. On that arm the volatility features degraded classification (&minus;0.083 and &minus;0.014), while the surrogate test still detected the effect on the cleaner subset (4 of 5 stress against 1 of 5 rest). Consumer-grade PPG at this dropout rate supports mean HRV but not beat-to-beat volatility work.</li>
+      <li><strong>Null calibration.</strong> Across twelve independent null datasets the permutation test returned mean p between 0.50 and 0.61 with a false-positive rate matching the nominal 5%.</li>
+    </ul>
+    <figure class="project-figure">
+      <img src="figures/fig3_surrogate_rest_vs_stress.png" alt="Two histograms of the IAAFT surrogate null ARCH-LM statistic, with the real recording marked; inside the null band at rest, beyond it under stress.">
+      <figcaption><strong>Fig. 4:</strong> The core result, one recording per panel. Against 1,000 spectrum-matched IAAFT surrogates the rest statistic falls inside the null band, so its ARCH signal is fully explained by the linear spectrum and respiratory rhythm. The stress statistic clears the 95th percentile: nonlinear volatility structure the spectrum cannot account for.</figcaption>
+    </figure>
+    <figure class="project-figure">
+      <img src="figures/fig4_results_summary.png" alt="Bar chart of the fraction of recordings beyond the surrogate band by device and condition, and a dot plot of pooled out-of-fold AUC moving from baseline to baseline-plus-volatility.">
+      <figcaption><strong>Fig. 5:</strong> Both arms across the whole study. (A) Detection rate beyond the surrogate band separates stress from rest on ECG-grade input, with a clean 0 of 6 at rest. (B) On the same input, volatility features add +0.111 pooled AUC over both baselines; on the 46%-dropout PPG arm they subtract. No AUC contrast reaches significance at six sessions.</figcaption>
+    </figure>
+  </section>
+
+  <section class="project-section">
+    <h2>What I&rsquo;d do next</h2>
+    <ul>
+      <li>Move to a cohort. Six sessions from one subject cannot resolve a +0.111 AUC gain, and cannot test whether the structure generalises across people at all.</li>
+      <li>Replace or supplement the MAX30102. Either ECG-grade acquisition or a PPG front end with explicit artefact recovery, because at 46% dropout the volatility features are starved of the beats they need.</li>
+      <li>Isolate which feature carries the signal. GARCH persistence, the HMM volatility ratio and volatility-of-volatility were tested as a frozen set of four; separating their individual contributions needs a sample that can support the comparison.</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Build note</h2>
+    <p>An interactive diagnostics dashboard was scoped and deliberately deferred rather than half-built. The design, hardware, firmware and analysis decisions here are mine; the statistical implementation was written with substantial help from Claude, credited in the header of every source file. Each component was validated on synthetic data with known answers before being trusted on real recordings.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Contact</h2>
+    <p>Questions or opportunities: <a class="project-meta__link" href="mailto:joshua.p.george23@gmail.com">joshua.p.george23@gmail.com</a></p>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-toggle');
+  function sync(){ var d=root.getAttribute('data-theme')==='dark'; if(btn) btn.textContent=d?'\u2600':'\u263E'; }
+  sync();
+  if(btn) btn.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d){ root.removeAttribute('data-theme'); try{localStorage.setItem('jgp-theme','light');}catch(e){} }
+    else { root.setAttribute('data-theme','dark'); try{localStorage.setItem('jgp-theme','dark');}catch(e){} }
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

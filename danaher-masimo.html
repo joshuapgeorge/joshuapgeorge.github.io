@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Danaher / Masimo M&amp;A Case Study · Joshua Perumpampallil">
+<meta property="og:description" content="Rebuilding Danaher's $9.9bn acquisition of Masimo from SEC filings: enterprise value, the multiple actually paid, and what the accretion guidance depends on.">
+<meta property="og:image" content="og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Rebuilding Danaher's $9.9bn acquisition of Masimo from SEC filings: enterprise value, the multiple actually paid, and what the accretion guidance depends on.">
+<title>Danaher / Masimo M&amp;A Case Study · Joshua Perumpampallil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .val-table td:first-child, .val-table th:first-child{ text-align:left; white-space:normal; }
+  .val-table td:first-child{ color:var(--ink-soft); }
+  .thesis{ margin:2.4rem 0 0; padding:1.3rem 1.5rem; border-left:2px solid var(--ink); background:var(--paper-2); font-size:1.2rem; line-height:1.6; color:var(--ink); }
+</style>
+<script>try{if(localStorage.getItem('jgp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+<button class="theme-toggle" type="button" aria-label="Toggle night mode">☾</button>
+<a class="brand" href="index.html" style="font-size:20px">JGP</a>
+
+<main class="container-narrow">
+  <section class="project-hero">
+    <a href="projects.html" class="back-link">&larr; All projects</a>
+    <p class="eyebrow">Finance &middot; M&amp;A case study</p>
+    <h1>Danaher / Masimo</h1>
+    <p class="project-hero__lede">In February 2026 Danaher agreed to buy Masimo, the pulse oximetry company, for $180 a share in cash, about $9.9bn of enterprise value. I rebuilt the deal from the SEC filings to test three things: what was actually paid, whose earnings plan justified the price, and what the promised EPS accretion depends on.</p>
+    <div class="project-meta">
+      <span>September 2026 &middot; Independent project &middot; Excel model and two-page memo</span>
+      <a class="project-meta__link" href="docs/danaher-masimo-memo.pdf" target="_blank" rel="noopener">Memo (PDF) &rarr;</a>
+    </div>
+  </section>
+
+  <p class="thesis">Danaher paid about 22x Masimo's trailing earnings for a 2027 plan Masimo had already made on its own, and the reported accretion comes mostly from cheap debt rather than from anything Danaher adds.</p>
+
+  <section class="project-section">
+    <h2>What I built</h2>
+    <ul>
+      <li><strong>A sourced facts tab.</strong> Every input, from the offer price to Masimo's award counts and effective tax rate, with the filing, page and date it came from: Danaher's press release, Masimo's 8-K, its FY2025 10-K and its definitive merger proxy.</li>
+      <li><strong>Enterprise value build.</strong> Fully diluted shares by the treasury stock method, plus RSUs and PSUs, then debt less cash.</li>
+      <li><strong>Multiples on four EBITDA bases.</strong> GAAP, Masimo's own adjusted figure, adjusted plus synergies, and Danaher's implied 2027 number, with a bridge between GAAP and adjusted.</li>
+      <li><strong>Accretion model.</strong> Sources and uses of funds, financing cost, tax, and first-full-year EPS accretion, with sensitivities to debt cost, tax rate, EBITDA and share count.</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Rebuilding the price</h2>
+    <p>From the 10-K share count, options by the treasury stock method, RSUs and PSUs, and $524m of debt less $152m of cash, the enterprise value comes to $9,936m, within 0.4% of Danaher's stated $9.9bn. The remaining $36m is about 0.2m shares, inside the rounding of the award counts in the 10-K. Using basic shares alone undershoots by $133m, so the employee awards are a real part of the price.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The multiple actually paid</h2>
+    <p>Danaher quoted about 18x 2027 EBITDA. On the business as it stood, the price was 21.8x to 28.4x, depending on how EBITDA is defined. Only by counting all year-five cost synergies as earnings today does it fall below 18x.</p>
+    <div class="val-table-wrap">
+      <table class="val-table">
+        <thead><tr><th>EBITDA basis</th><th>EBITDA ($m)</th><th>EV / EBITDA</th></tr></thead>
+        <tbody>
+          <tr><td>FY2025 GAAP operating income + D&amp;A</td><td>349</td><td>28.4x</td></tr>
+          <tr><td>Masimo's own adjusted, last twelve months</td><td>455</td><td>21.8x</td></tr>
+          <tr><td>Masimo adjusted + all $125m year-5 cost synergies</td><td>580</td><td>17.1x</td></tr>
+          <tr><td>Danaher's 2027E, implied by 18x</td><td>550</td><td>18.0x</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <h2>Whose 2027 is it?</h2>
+    <p>Masimo's. Its management's standalone projections, disclosed in the merger proxy, show $567m of adjusted EBITDA in 2027 on $1,798m of revenue, slightly above the roughly $550m Danaher's 18x implies. The plan is credible because the turnaround had already started: excluding a one-off FY2024 disposal loss, Masimo's EBITDA margin rose about 8 points in FY2025, before Danaher was involved.</p>
+    <p>That leaves synergies as the value Danaher can claim. Capitalised, the $125m of year-five cost synergies are worth about $2.25bn pre-tax at 18x, or $1.17bn after tax and phasing, against a premium of $2.65bn.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What the accretion depends on</h2>
+    <p>Danaher guided to $0.15 to $0.20 of adjusted EPS accretion in the first full year. My base case is $0.13, taxing Masimo's US-heavy earnings at its own 23.8% rather than Danaher's 15% blended rate. A 100 basis point change in the cost of debt moves the answer from $0.107 to $0.185, a wider swing than Danaher's whole range. Accretion tracks financing and tax, not Masimo's operations, which is why it doesn't answer whether the deal creates value.</p>
+    <div class="val-table-wrap">
+      <table class="val-table">
+        <thead><tr><th>Case (FY2027)</th><th>Accretion per share</th></tr></thead>
+        <tbody>
+          <tr><td>Base: 5.2% debt, 23.8% tax, 716m shares</td><td class="val-table__base">$0.130</td></tr>
+          <tr><td>Debt at 4.5%</td><td>$0.185</td></tr>
+          <tr><td>Debt at 5.5%</td><td>$0.107</td></tr>
+          <tr><td>EBITDA at the $530m floor</td><td>$0.109</td></tr>
+          <tr><td>Danaher's 15% blended tax rate</td><td>$0.146</td></tr>
+          <tr><td>Buybacks at FY2025 pace (676m shares)</td><td>$0.138</td></tr>
+          <tr><td>15% tax and buybacks together</td><td>$0.154</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="project-section">
+    <h2>Limitations</h2>
+    <ul>
+      <li>$26m of the $106m bridge from GAAP to adjusted EBITDA is a plug for Q4 exclusions not yet published. It matches the run rate of the first three quarters, but it is not derived.</li>
+      <li>Danaher gave no split of cash and debt funding. The model assumes it spends the $2.5bn of cash built up in 2025 and borrows the rest.</li>
+      <li>Transaction fees are not disclosed and are left out.</li>
+    </ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Contact</h2>
+    <p>Questions or opportunities: <a class="project-meta__link" href="mailto:joshua.p.george23@gmail.com">joshua.p.george23@gmail.com</a></p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-toggle');
+  function sync(){ var d=root.getAttribute('data-theme')==='dark'; if(btn) btn.textContent=d?'☀':'☾'; }
+  sync();
+  if(btn) btn.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d){ root.removeAttribute('data-theme'); try{localStorage.setItem('jgp-theme','light');}catch(e){} }
+    else { root.setAttribute('data-theme','dark'); try{localStorage.setItem('jgp-theme','dark');}catch(e){} }
+    sync();
+  });
+})();
+</script>
+</body>
+</html>
